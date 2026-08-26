@@ -7,33 +7,1253 @@
 <link rel="manifest" href="manifest.json">
 <title>Littles Log</title>
 <style>
-:root{--bg:#fff8f5;--card:#fff;--ink:#342c2a;--muted:#8c7e78;--accent:#c98f7d;--soft:#f5e8e2;--line:#eee1db;--danger:#b24e4e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif}
-.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom))}header{padding:28px 4px 18px;display:flex;justify-content:space-between;align-items:center}h1{font-size:30px;margin:0;font-weight:700;letter-spacing:-.8px}.date{color:var(--muted);font-size:14px;margin-top:4px}
-.iconbtn{border:0;background:var(--card);width:42px;height:42px;border-radius:14px;font-size:19px;box-shadow:0 2px 12px #4b2b2110}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 20px #4b2b2108}
-.status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--soft);border-radius:16px;padding:12px 8px;text-align:center}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.action{border:0;border-radius:20px;padding:18px 10px;background:var(--soft);color:var(--ink);font-size:15px;font-weight:700}.action small{display:block;font-weight:500;color:var(--muted);margin-top:4px}.action.active{background:#ead2c8}.action.past{grid-column:1/-1;background:var(--card);border:1px dashed var(--accent);padding:14px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--muted)}.event{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border-bottom:0}.emoji{width:38px;height:38px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:18px}.eventmain{flex:1}.eventmain strong{font-size:14px}.eventmain div{font-size:12px;color:var(--muted);margin-top:3px}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:13px}
-.modal{position:fixed;inset:0;background:#342c2a55;display:none;align-items:flex-end;justify-content:center;padding:12px}.sheet{background:var(--card);width:min(520px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:26px;padding:22px}.sheet h2{margin:0 0 5px}.sheet p{margin:0 0 16px;color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#fff;font-size:16px}.sheet button{width:100%;padding:14px;border:0;border-radius:14px;background:var(--accent);color:white;font-weight:700;font-size:16px;margin-top:8px}.sheet .secondary{background:var(--soft);color:var(--ink);margin-top:10px}.form-error{display:none;color:var(--danger);font-size:13px;margin:10px 0 0}
-#setup{display:none}.setupbox{margin-top:15vh}a{color:inherit}
+:root{--bg:#fff8f5;--card:#fff;--ink:#342c2a;--muted:#8c7e78;--accent:#c98f7d;--soft:#f5e8e2;--line:#eadbd4;--danger:#a34d4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}.app{max-width:560px;margin:auto;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}h1{font-size:32px;letter-spacing:-.8px;margin:0}.sub{color:var(--muted);font-size:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #4b2b2108}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--soft);border-radius:16px;padding:13px 6px;text-align:center}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:18px;padding:16px 10px;background:var(--soft);color:var(--ink);font-weight:700;font-size:15px}.btn small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.btn.primary{background:var(--accent);color:white}.btn.primary small{color:#fff}.wide{grid-column:1/-1}.nav{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 13px;color:var(--ink)}.nav button.active{background:var(--soft);font-weight:700}.event{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.event:last-child{border-bottom:0}.emoji{width:38px;height:38px;flex:none;background:var(--soft);border-radius:13px;display:grid;place-items:center}.eventmain{flex:1}.eventmain strong{font-size:14px}.eventmain div{font-size:12px;color:var(--muted);margin-top:3px}.event-actions{display:flex;gap:6px}.mini{border:0;background:var(--soft);border-radius:10px;padding:7px 9px;font-size:12px}.danger{color:var(--danger)}.empty{text-align:center;color:var(--muted);padding:18px 6px}.modal{position:fixed;inset:0;background:#342c2a55;display:flex;align-items:flex-end;justify-content:center;padding:10px}.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;padding:20px}.sheet h2{margin:0 0 15px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg{display:flex;gap:6px}.seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px}.seg button.sel{background:var(--soft);font-weight:700}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sectionhead h2{font-size:17px;margin:0}.insight{background:var(--soft);border-radius:17px;padding:14px;margin:8px 0;font-size:13px;line-height:1.45}.historydate{font-weight:700;font-size:15px;margin:16px 0 6px}.hidden{display:none!important}
 </style>
 </head>
 <body>
-<div id="setup" class="app"><div class="card setupbox"><h1>Littles Log</h1><p style="color:var(--muted)">Set up your little one's log.</p><div class="field"><label>Baby's name</label><input id="babyName" placeholder="e.g. Mia"></div><div class="field"><label>Date of birth</label><input id="dob" type="date"></div><div class="field"><label>Gender</label><select id="gender"><option value="">Prefer not to say</option><option>Girl</option><option>Boy</option></select></div><div class="field"><label>Place of birth</label><input id="place" placeholder="e.g. Guimarães"></div><button onclick="saveBaby()">Start Littles Log</button></div></div>
 
-<div id="main" class="app" style="display:none"><header><div><h1>Littles Log</h1><div class="date" id="today"></div></div><button class="iconbtn" onclick="openSetup()">⚙︎</button></header><div class="card"><div class="status"><div class="stat"><b id="sleepTotal">0m</b><span>sleep today</span></div><div class="stat"><b id="feedTotal">0m</b><span>feeding today</span></div><div class="stat"><b id="diaperTotal">0</b><span>diapers today</span></div></div></div><div class="card"><div class="section-title"><h2>Quick log</h2><span id="activeText"></span></div><div class="actions"><button id="sleepBtn" class="action" onclick="toggleSleep()">🌙 <span id="sleepLabel">Start Sleep</span><small id="sleepSub">tap when she falls asleep</small></button><button id="feedBtn" class="action" onclick="toggleFeed()">🍼 <span id="feedLabel">Start Feed</span><small id="feedSub">tap when feeding starts</small></button><button class="action" onclick="openDiaper()">🧷 Change Diaper<small>wet, dirty or both</small></button><button class="action past" onclick="openPast()">＋ Add past entry<small>sleep, feeding, or diaper</small></button></div></div><div class="card"><div class="section-title"><h2>Today</h2><span id="babyTitle"></span></div><div id="timeline"></div></div></div>
+<div id="setup" class="app hidden">
+<div class="card" style="margin-top:12vh">
+<h1>Littles Log</h1>
+<p class="sub">A simple day and night log for your little one.</p>
 
-<div id="diaperModal" class="modal" onclick="if(event.target===this)closeDiaper()"><div class="sheet"><h2>Change diaper</h2><div class="field"><label>Type</label><select id="diaperType"><option>Wet</option><option>Dirty</option><option>Both</option></select></div><button onclick="addDiaper()">Save diaper</button></div></div>
-<div id="pastModal" class="modal" onclick="if(event.target===this)closePast()"><div class="sheet"><h2>Add past entry</h2><p>Choose what happened, then enter the time.</p><div class="field"><label>Log</label><select id="pastType" onchange="pastTypeChanged()"><option value="sleep">Sleep</option><option value="feed">Feeding</option><option value="diaper">Diaper</option></select></div><div id="pastTimedFields"><div class="field"><label>Start</label><input id="pastStart" type="datetime-local"></div><div class="field"><label>End</label><input id="pastEnd" type="datetime-local"></div></div><div id="pastDiaperFields" style="display:none"><div class="field"><label>Date and time</label><input id="pastDiaperTime" type="datetime-local"></div><div class="field"><label>Type</label><select id="pastDiaperType"><option>Wet</option><option>Dirty</option><option>Both</option></select></div></div><div id="pastError" class="form-error" role="alert"></div><button onclick="savePast()">Save entry</button><button class="secondary" onclick="closePast()">Cancel</button></div></div>
+<div class="field">
+<label>Baby's name</label>
+<input id="babyName" placeholder="Optional">
+</div>
+
+<div class="field">
+<label>Date of birth</label>
+<input id="dob" type="date">
+</div>
+
+<div class="field">
+<label>Gender</label>
+<select id="gender">
+<option value="">Prefer not to say</option>
+<option>Girl</option>
+<option>Boy</option>
+</select>
+</div>
+
+<div class="field">
+<label>Place of birth</label>
+<input id="place" placeholder="Optional">
+</div>
+
+<button class="btn primary wide" onclick="saveProfile()">Start Littles Log</button>
+</div>
+</div>
+
+<div id="main" class="app hidden">
+
+<div class="top">
+<div>
+<h1>Littles Log</h1>
+<div id="today" class="sub"></div>
+</div>
+<button class="mini" onclick="openSettings()">⚙︎</button>
+</div>
+
+<div class="nav">
+<button id="homeTab" class="active" onclick="showTab('home')">Today</button>
+<button onclick="showTab('history')">History</button>
+<button onclick="showTab('insights')">✨ Insights</button>
+</div>
+
+<section id="homeView">
+
+<div class="card stats">
+<div class="stat">
+<b id="sleepTotal">0m</b>
+<span>sleep today</span>
+</div>
+
+<div class="stat">
+<b id="feedTotal">0m</b>
+<span>feeding today</span>
+</div>
+
+<div class="stat">
+<b id="diaperTotal">0</b>
+<span>nappies today</span>
+</div>
+</div>
+
+<div class="card">
+<div class="sectionhead">
+<h2>Quick log</h2>
+<span id="nowStatus" class="sub"></span>
+</div>
+
+<div class="actions">
+
+<button id="sleepBtn" class="btn" onclick="toggleSleep()">
+🌙 Start Sleep
+<small>tap when sleep starts</small>
+</button>
+
+<button id="feedBtn" class="btn" onclick="toggleFeed()">
+🍼 Start Feed
+<small>tap when feeding starts</small>
+</button>
+
+<button class="btn wide" onclick="openDiaper()">
+🧷 Nappy
+<small>Wet, Dirty or Both</small>
+</button>
+
+<button class="btn wide primary" onclick="openAdd()">
+＋ Add past entry
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<div class="sectionhead">
+<h2>Today</h2>
+<button class="mini" onclick="showTab('history')">See history</button>
+</div>
+
+<div id="todayEvents"></div>
+</div>
+
+</section>
+
+<section id="historyView" class="hidden">
+
+<div class="card">
+
+<div class="sectionhead">
+<h2>History</h2>
+<span class="sub">newest first</span>
+</div>
+
+<div class="nav">
+<button id="histToday" class="active" onclick="setHistoryRange('today')">Today</button>
+<button onclick="setHistoryRange('week')">This week</button>
+<button onclick="setHistoryRange('all')">All</button>
+</div>
+
+<div id="historyEvents"></div>
+
+</div>
+
+</section>
+
+<section id="insightsView" class="hidden">
+
+<div class="card">
+
+<div class="sectionhead">
+<h2>✨ Insights</h2>
+<span id="insightDays" class="sub"></span>
+</div>
+
+<div id="insights"></div>
+
+</div>
+
+</section>
+
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+<div class="sheet">
+<div id="modalBody"></div>
+</div>
+</div>
 
 <script>
-const KEY="littlesLog_v1";let data=JSON.parse(localStorage.getItem(KEY)||"null");let timer=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function todayKey(){return new Date().toISOString().slice(0,10)}function fmt(t){return new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}function mins(ms){let m=Math.round(ms/60000);return m<60?m+"m":Math.floor(m/60)+"h "+(m%60)+"m"}function localInputValue(d=new Date()){let offset=d.getTimezoneOffset()*60000;return new Date(d-offset).toISOString().slice(0,16)}function dayEvents(){return data.events.filter(e=>new Date(e.start).toISOString().slice(0,10)===todayKey()).sort((a,b)=>new Date(a.start)-new Date(b.start))}
-function saveBaby(){data={baby:{name:document.getElementById("babyName").value||"Baby",dob:document.getElementById("dob").value,gender:document.getElementById("gender").value,place:document.getElementById("place").value},events:[]};save();showMain()}function openSetup(){document.getElementById("setup").style.display="block";document.getElementById("main").style.display="none";document.getElementById("babyName").value=data.baby.name;document.getElementById("dob").value=data.baby.dob||"";document.getElementById("gender").value=data.baby.gender||"";document.getElementById("place").value=data.baby.place||""}function showMain(){document.getElementById("setup").style.display="none";document.getElementById("main").style.display="block";render()}function active(type){return data.events.find(e=>e.type===type&&!e.end)}function toggleSleep(){let a=active("sleep");if(a){a.end=new Date().toISOString()}else{data.events.push({type:"sleep",start:new Date().toISOString()})}save()}function toggleFeed(){let a=active("feed");if(a){a.end=new Date().toISOString()}else{data.events.push({type:"feed",start:new Date().toISOString()})}save()}
-function openDiaper(){document.getElementById("diaperModal").style.display="flex"}function closeDiaper(){document.getElementById("diaperModal").style.display="none"}function addDiaper(){data.events.push({type:"diaper",start:new Date().toISOString(),kind:document.getElementById("diaperType").value});closeDiaper();save()}
-function openPast(){let now=localInputValue();document.getElementById("pastType").value="sleep";document.getElementById("pastStart").value=now;document.getElementById("pastEnd").value=now;document.getElementById("pastDiaperTime").value=now;document.getElementById("pastError").style.display="none";pastTypeChanged();document.getElementById("pastModal").style.display="flex"}function closePast(){document.getElementById("pastModal").style.display="none"}function pastTypeChanged(){let diaper=document.getElementById("pastType").value==="diaper";document.getElementById("pastTimedFields").style.display=diaper?"none":"block";document.getElementById("pastDiaperFields").style.display=diaper?"block":"none";document.getElementById("pastError").style.display="none"}function showPastError(message){let error=document.getElementById("pastError");error.textContent=message;error.style.display="block"}
-function savePast(){let type=document.getElementById("pastType").value;if(type==="diaper"){let time=document.getElementById("pastDiaperTime").value;if(!time)return showPastError("Choose when the diaper was changed.");data.events.push({type:"diaper",start:new Date(time).toISOString(),kind:document.getElementById("pastDiaperType").value})}else{let start=document.getElementById("pastStart").value,end=document.getElementById("pastEnd").value;if(!start||!end)return showPastError("Choose both a start and end time.");let startDate=new Date(start),endDate=new Date(end);if(endDate<=startDate)return showPastError("The end time must be after the start time.");data.events.push({type:type,start:startDate.toISOString(),end:endDate.toISOString()})}closePast();save()}
-function render(){document.getElementById("today").textContent=new Date().toLocaleDateString([], {weekday:"long",day:"numeric",month:"long"});document.getElementById("babyTitle").textContent=data.baby.name;let ev=dayEvents(),sleep=0,feed=0,diapers=0;ev.forEach(e=>{let end=e.end?new Date(e.end):new Date();if(e.type==="sleep")sleep+=end-new Date(e.start);if(e.type==="feed")feed+=end-new Date(e.start);if(e.type==="diaper")diapers++});document.getElementById("sleepTotal").textContent=mins(sleep);document.getElementById("feedTotal").textContent=mins(feed);document.getElementById("diaperTotal").textContent=diapers;let s=active("sleep"),f=active("feed");document.getElementById("sleepLabel").textContent=s?"Wake Up":"Start Sleep";document.getElementById("sleepSub").textContent=s?"sleeping now":"tap when she falls asleep";document.getElementById("sleepBtn").classList.toggle("active",!!s);document.getElementById("feedLabel").textContent=f?"End Feed":"Start Feed";document.getElementById("feedSub").textContent=f?"feeding now":"tap when feeding starts";document.getElementById("feedBtn").classList.toggle("active",!!f);document.getElementById("activeText").textContent=s?"Sleeping now":f?"Feeding now":"";document.getElementById("timeline").innerHTML=ev.length?ev.slice().reverse().map(e=>{let icon=e.type==="sleep"?"🌙":e.type==="feed"?"🍼":"🧷",name=e.type==="sleep"?(e.end?"Sleep":"Sleeping"):e.type==="feed"?(e.end?"Feed":"Feeding"):"Diaper";let detail=e.type==="diaper"?e.kind:(fmt(e.start)+" → "+(e.end?fmt(e.end):"now")+" · "+mins((e.end?new Date(e.end):new Date())-new Date(e.start)));return `<div class="event"><div class="emoji">${icon}</div><div class="eventmain"><strong>${name}</strong><div>${detail}</div></div></div>`}).join(""):"<div class='empty'>Nothing logged yet. Your baby's day will appear here.</div>";clearTimeout(timer);if(s||f)timer=setTimeout(render,30000)}
-if(!data)document.getElementById("setup").style.display="block";else showMain();
+
+const KEY="littlesLog_v3";
+let data=load();
+let historyRange="today";
+
+function load(){
+  try{
+    const old=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(old)return normalize(old);
+
+    const legacy=JSON.parse(localStorage.getItem("littlesLog")||"null");
+
+    return legacy
+      ? normalize(legacy)
+      : {
+          baby:null,
+          events:[],
+          activeSleep:null,
+          activeFeed:null,
+          feedSession:null,
+          settings:{notifications:"off"}
+        };
+
+  }catch(e){
+
+    return {
+      baby:null,
+      events:[],
+      activeSleep:null,
+      activeFeed:null,
+      feedSession:null,
+      settings:{notifications:"off"}
+    }
+
+  }
+}
+
+function normalize(d){
+  d.events=d.events||[];
+  d.baby=d.baby||null;
+  d.activeSleep=d.activeSleep||null;
+  d.activeFeed=d.activeFeed||null;
+  d.feedSession=d.feedSession||null;
+  d.settings=d.settings||{notifications:"off"};
+  return d;
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+function fmtTime(x){
+  return new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+}
+
+function fmtDate(x){
+  return new Date(x).toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
+}
+
+function dateKey(x){
+  return new Date(x).toDateString();
+}
+
+function mins(a,b){
+  return Math.max(0,Math.round((new Date(b)-new Date(a))/60000));
+}
+
+function dur(n){
+  let h=Math.floor(n/60),m=n%60;
+  return h?`${h}h ${m}m`:`${m}m`;
+}
+
+function isoFrom(date,time){
+  return new Date(date+"T"+time).toISOString();
+}
+
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g,m=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[m]));
+}
+
+function saveProfile(){
+
+  data.baby={
+    name:document.getElementById("babyName").value.trim(),
+    dob:document.getElementById("dob").value,
+    gender:document.getElementById("gender").value,
+    place:document.getElementById("place").value.trim()
+  };
+
+  save();
+  showMain();
+}
+
+function showMain(){
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+  render();
+}
+
+function showTab(t){
+
+  ["home","history","insights"].forEach(x=>
+    document.getElementById(x+"View").classList.toggle("hidden",x!==t)
+  );
+
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
+  if(t==="home")
+    document.getElementById("homeTab").classList.add("active");
+
+  if(t==="history")
+    document.querySelectorAll(".nav button")[1].classList.add("active");
+
+  if(t==="insights")
+    document.querySelectorAll(".nav button")[2].classList.add("active");
+
+  render();
+}
+
+function toggleSleep(){
+
+  if(!data.activeSleep){
+
+    data.activeSleep=new Date().toISOString();
+
+  }else{
+
+    data.events.push({
+      id:crypto.randomUUID(),
+      type:"sleep",
+      start:data.activeSleep,
+      end:new Date().toISOString(),
+      manual:false
+    });
+
+    data.activeSleep=null;
+  }
+
+  save();
+  render();
+}
+
+function toggleFeed(){
+
+  if(!data.activeFeed){
+
+    data.activeFeed=new Date().toISOString();
+
+    data.feedSession={
+      segments:[],
+      currentSide:"breast",
+      sideStart:data.activeFeed,
+      mode:"breast"
+    };
+
+  }else{
+
+    if(data.feedSession?.currentSide==="breast")
+      data.feedSession.segments.push({
+        side:data.feedSession.currentSide,
+        start:data.feedSession.sideStart,
+        end:new Date().toISOString()
+      });
+
+    data.events.push({
+      id:crypto.randomUUID(),
+      type:"feed",
+      start:data.activeFeed,
+      end:new Date().toISOString(),
+      mode:data.feedSession?.mode||"",
+      segments:data.feedSession?.segments||[],
+      manual:false
+    });
+
+    data.activeFeed=null;
+    data.feedSession=null;
+  }
+
+  save();
+  render();
+}
+
+function switchBreast(side){
+
+  if(!data.activeFeed||!data.feedSession)return;
+
+  const now=new Date().toISOString();
+
+  if(data.feedSession.currentSide==="breast")
+    data.feedSession.segments.push({
+      side:data.feedSession.sideStart?data.feedSession.currentSide:"breast",
+      start:data.feedSession.sideStart,
+      end:now
+    });
+
+  data.feedSession.currentSide=side;
+  data.feedSession.sideStart=now;
+
+  save();
+  renderFeedActive();
+}
+
+function setFeedMode(mode){
+
+  if(!data.activeFeed)return;
+
+  data.feedSession.mode=mode;
+
+  if(mode!=="breast")
+    data.feedSession.segments=[];
+
+  save();
+  render();
+}
+
+function openDiaper(editId=null){
+
+  const e=editId?data.events.find(x=>x.id===editId):null;
+  const d=e?new Date(e.start):new Date();
+
+  modal(`
+  <h2>${e?"Edit nappy":"Nappy"}</h2>
+
+  <div class="field">
+  <label>Date</label>
+  <input id="dDate" type="date" value="${d.toISOString().slice(0,10)}">
+  </div>
+
+  <div class="field">
+  <label>Time</label>
+  <input id="dTime" type="time" value="${d.toTimeString().slice(0,5)}">
+  </div>
+
+  <div class="field">
+  <label>Type</label>
+  <select id="dKind">
+  <option ${e?.kind==="Wet"?"selected":""}>Wet</option>
+  <option ${e?.kind==="Dirty"?"selected":""}>Dirty</option>
+  <option ${e?.kind==="Both"?"selected":""}>Both</option>
+  </select>
+  </div>
+
+  <div class="modal-actions">
+  <button class="mini" onclick="closeModal()">Cancel</button>
+  <button class="btn primary" onclick="saveDiaper('${editId||""}')">Save</button>
+  </div>
+  `);
+}
+
+function saveDiaper(id){
+
+  const obj={
+    type:"diaper",
+    kind:document.getElementById("dKind").value,
+    start:isoFrom(
+      document.getElementById("dDate").value,
+      document.getElementById("dTime").value
+    ),
+    manual:true
+  };
+
+  if(id){
+    Object.assign(data.events.find(e=>e.id===id),obj);
+  }else{
+    obj.id=crypto.randomUUID();
+    data.events.push(obj);
+  }
+
+  save();
+  closeModal();
+  render();
+}
+
+function openAdd(editId=null){
+
+  const e=editId?data.events.find(x=>x.id===editId):null;
+
+  modal(`
+  <h2>${e?"Edit entry":"Add past entry"}</h2>
+
+  <div class="field">
+  <label>Type</label>
+
+  <select id="aType" onchange="renderAddFields()">
+
+  <option value="sleep" ${e?.type==="sleep"?"selected":""}>Sleep</option>
+
+  <option value="feed" ${e?.type==="feed"?"selected":""}>Feed</option>
+
+  <option value="diaper" ${e?.type==="diaper"?"selected":""}>Nappy</option>
+
+  </select>
+  </div>
+
+  <div id="aFields"></div>
+
+  <div class="modal-actions">
+  <button class="mini" onclick="closeModal()">Cancel</button>
+  <button class="btn primary" onclick="saveAdd('${editId||""}')">Save</button>
+  </div>
+  `);
+
+  renderAddFields(e);
+}
+
+function renderAddFields(existing=null){
+
+  const type=document.getElementById("aType").value;
+
+  if(type==="diaper"){
+    openDiaper(existing?.id||null);
+    return;
+  }
+
+  const now=new Date();
+
+  const s=existing
+    ? new Date(existing.start)
+    : now;
+
+  const en=existing&&existing.end
+    ? new Date(existing.end)
+    : now;
+
+  let html=`
+  <div class="row">
+
+  <div class="field">
+  <label>Start date</label>
+  <input id="aSD" type="date" value="${s.toISOString().slice(0,10)}">
+  </div>
+
+  <div class="field">
+  <label>Start time</label>
+  <input id="aST" type="time" value="${s.toTimeString().slice(0,5)}">
+  </div>
+
+  </div>
+
+  <div class="row">
+
+  <div class="field">
+  <label>End date</label>
+  <input id="aED" type="date" value="${en.toISOString().slice(0,10)}">
+  </div>
+
+  <div class="field">
+  <label>End time</label>
+  <input id="aET" type="time" value="${en.toTimeString().slice(0,5)}">
+  </div>
+
+  </div>
+  `;
+
+  if(type==="feed")
+    html+=`
+
+    <div class="field">
+    <label>Feeding type</label>
+
+    <select id="aMode" onchange="toggleBreastOptions()">
+
+    <option value="breast" ${!existing||existing.mode==="breast"?"selected":""}>
+    Breast
+    </option>
+
+    <option value="bottle" ${existing?.mode==="bottle"?"selected":""}>
+    Bottle
+    </option>
+
+    </select>
+    </div>
+
+    <div id="breastOptions"></div>
+    <div id="bottleOptions"></div>
+    `;
+
+  document.getElementById("aFields").innerHTML=html;
+
+  if(type==="feed")
+    toggleBreastOptions(existing);
+}
+
+function toggleBreastOptions(existing=null){
+
+  const mode=document.getElementById("aMode").value;
+
+  document.getElementById("breastOptions").innerHTML=
+    mode==="breast"
+    ?`
+
+    <div class="field">
+    <label>Breast used (optional)</label>
+
+    <select id="aSide">
+
+    <option value="">Not specified</option>
+
+    <option value="left" ${
+      existing?.segments?.length===1 &&
+      existing.segments[0].side==="left"
+      ?"selected":""
+    }>
+    Left
+    </option>
+
+    <option value="right" ${
+      existing?.segments?.length===1 &&
+      existing.segments[0].side==="right"
+      ?"selected":""
+    }>
+    Right
+    </option>
+
+    <option value="both" ${
+      existing?.segments?.length>1
+      ?"selected":""
+    }>
+    Both
+    </option>
+
+    </select>
+    </div>
+
+    `
+    :"";
+
+  document.getElementById("bottleOptions").innerHTML=
+    mode==="bottle"
+    ?`
+
+    <div class="field">
+    <label>Amount (optional)</label>
+
+    <div class="row">
+
+    <input
+      id="aAmount"
+      type="number"
+      min="0"
+      step="1"
+      placeholder="e.g. 120"
+    >
+
+    <select id="aUnit">
+      <option>ml</option>
+      <option>oz</option>
+    </select>
+
+    </div>
+    </div>
+
+    `
+    :"";
+}
+
+function saveAdd(id){
+
+  const type=document.getElementById("aType").value;
+
+  if(type==="diaper"){
+    closeModal();
+    openDiaper(id||null);
+    return;
+  }
+
+  const start=isoFrom(aSD.value,aST.value);
+  const end=isoFrom(aED.value,aET.value);
+
+  if(new Date(end)<new Date(start)){
+    alert("End time must be after start time.");
+    return;
+  }
+
+  const obj={
+    id:id||crypto.randomUUID(),
+    type,
+    start,
+    end,
+    manual:true
+  };
+
+  if(type==="feed"){
+
+    obj.mode=document.getElementById("aMode").value;
+    obj.segments=[];
+
+    if(obj.mode==="breast"){
+
+      const side=document.getElementById("aSide").value;
+
+      if(side)
+        obj.segments=[{side,start,end}];
+
+    }else{
+
+      obj.amount=document.getElementById("aAmount")?.value||"";
+      obj.unit=document.getElementById("aUnit")?.value||"ml";
+
+    }
+  }
+
+  if(id)
+    Object.assign(data.events.find(e=>e.id===id),obj);
+  else
+    data.events.push(obj);
+
+  save();
+  closeModal();
+  render();
+}
+
+function editEvent(id){
+
+  const e=data.events.find(x=>x.id===id);
+
+  if(e.type==="diaper")
+    openDiaper(id);
+  else
+    openAdd(id);
+}
+
+function deleteEvent(id){
+
+  if(!confirm("Delete this entry?"))
+    return;
+
+  data.events=data.events.filter(e=>e.id!==id);
+
+  save();
+  render();
+}
+
+function modal(html){
+
+  document.getElementById("modalBody").innerHTML=html;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal(){
+
+  document.getElementById("modal").classList.add("hidden");
+}
+
+function openSettings(){
+
+  modal(`
+
+  <h2>Settings</h2>
+
+  <div class="field">
+  <label>Baby's name</label>
+  <input id="sName" value="${esc(data.baby?.name||"")}">
+  </div>
+
+  <div class="field">
+  <label>Date of birth</label>
+  <input id="sDob" type="date" value="${data.baby?.dob||""}">
+  </div>
+
+  <div class="field">
+  <label>Gender</label>
+
+  <select id="sGender">
+
+  <option value="">Prefer not to say</option>
+
+  <option ${data.baby?.gender==="Girl"?"selected":""}>
+  Girl
+  </option>
+
+  <option ${data.baby?.gender==="Boy"?"selected":""}>
+  Boy
+  </option>
+
+  </select>
+  </div>
+
+  <div class="field">
+  <label>Place of birth</label>
+  <input id="sPlace" value="${esc(data.baby?.place||"")}">
+  </div>
+
+  <div class="field">
+  <label>Notifications</label>
+
+  <select id="sNotif">
+
+  <option value="off" ${
+    data.settings.notifications==="off"
+    ?"selected":""
+  }>
+  Off
+  </option>
+
+  <option value="day" ${
+    data.settings.notifications==="day"
+    ?"selected":""
+  }>
+  Day only
+  </option>
+
+  <option value="all" ${
+    data.settings.notifications==="all"
+    ?"selected":""
+  }>
+  Day and night
+  </option>
+
+  </select>
+  </div>
+
+  <div class="sub">
+  Predictions only become available after 7 days of logged data.
+  Notifications are for sleep and feeds only, never nappies.
+  </div>
+
+  <div class="modal-actions">
+  <button class="mini" onclick="closeModal()">Cancel</button>
+  <button class="btn primary" onclick="saveSettings()">Save</button>
+  </div>
+
+  `);
+}
+
+function saveSettings(){
+
+  data.baby.name=sName.value.trim();
+  data.baby.dob=sDob.value;
+  data.baby.gender=sGender.value;
+  data.baby.place=sPlace.value.trim();
+
+  data.settings.notifications=sNotif.value;
+
+  save();
+  closeModal();
+  render();
+}
+
+function setHistoryRange(x){
+
+  historyRange=x;
+
+  document
+    .querySelectorAll("#historyView .nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  document
+    .querySelector(
+      `#hist${
+        x==="today"
+        ?"Today"
+        :x==="week"
+        ?"Week"
+        :"All"
+      }`
+    )
+    ?.classList.add("active");
+
+  renderHistory();
+}
+
+function render(){
+
+  document.getElementById("today").textContent=fmtDate(new Date());
+
+  let sm=0,fm=0,dc=0,today=dateKey(new Date());
+
+  data.events.forEach(e=>{
+
+    if(dateKey(e.start)===today){
+
+      if(e.type==="sleep")
+        sm+=mins(e.start,e.end);
+
+      if(e.type==="feed")
+        fm+=mins(e.start,e.end);
+
+      if(e.type==="diaper")
+        dc++;
+    }
+  });
+
+  if(data.activeSleep)
+    sm+=mins(data.activeSleep,new Date().toISOString());
+
+  if(data.activeFeed)
+    fm+=mins(data.activeFeed,new Date().toISOString());
+
+  sleepTotal.textContent=dur(sm);
+  feedTotal.textContent=dur(fm);
+  diaperTotal.textContent=dc;
+
+  sleepBtn.innerHTML=
+    data.activeSleep
+    ?"🌙 Wake Up<small>sleeping now</small>"
+    :"🌙 Start Sleep<small>tap when sleep starts</small>";
+
+  feedBtn.innerHTML=
+    data.activeFeed
+    ?"🍼 End Feed<small>feeding now</small>"
+    :"🍼 Start Feed<small>tap when feeding starts</small>";
+
+  nowStatus.textContent=
+    data.activeSleep
+    ?"Sleeping now"
+    :data.activeFeed
+    ?"Feeding now"
+    :"";
+
+  renderToday();
+  renderHistory();
+  renderInsights();
+  renderFeedActive();
+}
+
+function renderFeedActive(){
+
+  if(!data.activeFeed)
+    return;
+
+  const card=document.querySelector("#homeView .actions");
+
+  let old=document.getElementById("breastSwitch");
+
+  if(old)
+    old.remove();
+
+  if(data.feedSession?.mode==="breast"){
+
+    const wrap=document.createElement("div");
+
+    wrap.id="breastSwitch";
+    wrap.className="card wide";
+    wrap.style.margin="10px 0 0";
+    wrap.style.padding="12px";
+
+    wrap.innerHTML=`
+
+    <div class="sub" style="margin-bottom:7px">
+    Breast
+    </div>
+
+    <div class="seg">
+
+    <button
+      class="${
+        data.feedSession.currentSide==="left"
+        ?"sel":""
+      }"
+      onclick="switchBreast('left')"
+    >
+    Left
+    </button>
+
+    <button
+      class="${
+        data.feedSession.currentSide==="right"
+        ?"sel":""
+      }"
+      onclick="switchBreast('right')"
+    >
+    Right
+    </button>
+
+    </div>
+
+    <div class="sub" style="margin-top:7px">
+    Total feed time:
+    ${dur(mins(data.activeFeed,new Date().toISOString()))}
+    </div>
+    `;
+
+    card.after(wrap);
+  }
+}
+
+function renderToday(){
+
+  renderEventList(
+    "todayEvents",
+    data.events
+      .filter(e=>dateKey(e.start)===dateKey(new Date()))
+      .sort((a,b)=>new Date(b.start)-new Date(a.start)),
+    true
+  );
+}
+
+function renderHistory(){
+
+  let arr=[...data.events];
+
+  const now=new Date();
+
+  if(historyRange==="today")
+    arr=arr.filter(
+      e=>dateKey(e.start)===dateKey(now)
+    );
+
+  if(historyRange==="week"){
+
+    let d=new Date(now);
+
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate()-6);
+
+    arr=arr.filter(
+      e=>new Date(e.start)>=d
+    );
+  }
+
+  arr.sort(
+    (a,b)=>new Date(b.start)-new Date(a.start)
+  );
+
+  const box=document.getElementById("historyEvents");
+
+  if(!box)
+    return;
+
+  if(!arr.length){
+
+    box.innerHTML=
+      "<div class='empty'>Nothing logged yet.</div>";
+
+    return;
+  }
+
+  let html="";
+  let last="";
+
+  arr.forEach(e=>{
+
+    let k=dateKey(e.start);
+
+    if(k!==last){
+
+      html+=
+        `<div class="historydate">${fmtDate(e.start)}</div>`;
+
+      last=k;
+    }
+
+    html+=eventHTML(e,true);
+  });
+
+  box.innerHTML=html;
+}
+
+function eventHTML(e,actions=false){
+
+  let icon=
+    e.type==="sleep"
+    ?"🌙"
+    :e.type==="feed"
+    ?"🍼"
+    :"🧷";
+
+  let title=
+    e.type==="sleep"
+    ?"Sleep"
+    :e.type==="feed"
+    ?"Feed"
+    :"Nappy";
+
+  let detail="";
+
+  if(e.type==="diaper"){
+
+    detail=
+      `${fmtTime(e.start)} · ${e.kind}`;
+
+  }else{
+
+    detail=
+      `${fmtTime(e.start)} → ${fmtTime(e.end)} · ${dur(mins(e.start,e.end))}${
+        e.type==="feed"&&e.mode
+        ?` · ${e.mode==="breast"?"Breast":"Bottle"}`
+        :""
+      }`;
+  }
+
+  return `
+
+  <div class="event">
+
+  <div class="emoji">${icon}</div>
+
+  <div class="eventmain">
+
+  <strong>${title}</strong>
+
+  <div>${detail}</div>
+
+  </div>
+
+  ${
+    actions
+    ?`
+
+    <div class="event-actions">
+
+    <button
+      class="mini"
+      onclick="editEvent('${e.id}')"
+    >
+    Edit
+    </button>
+
+    <button
+      class="mini danger"
+      onclick="deleteEvent('${e.id}')"
+    >
+    Delete
+    </button>
+
+    </div>
+
+    `
+    :""
+  }
+
+  </div>
+
+  `;
+}
+
+function renderEventList(id,arr,actions){
+
+  const box=document.getElementById(id);
+
+  box.innerHTML=
+    arr.length
+    ?arr.map(e=>eventHTML(e,actions)).join("")
+    :"<div class='empty'>Nothing logged yet.</div>";
+}
+
+function daysLogged(){
+
+  const s=new Set(
+    data.events.map(e=>dateKey(e.start))
+  );
+
+  return s.size;
+}
+
+function renderInsights(){
+
+  const box=document.getElementById("insights");
+  const days=daysLogged();
+
+  document.getElementById("insightDays").textContent=
+    `${days} day${days===1?"":"s"} logged`;
+
+  if(!days){
+
+    box.innerHTML=
+      "<div class='empty'>Log a few days first and Littles Log will start showing simple patterns.</div>";
+
+    return;
+  }
+
+  let sleeps=
+    data.events.filter(
+      e=>e.type==="sleep"&&e.end
+    );
+
+  let feeds=
+    data.events.filter(
+      e=>e.type==="feed"&&e.end
+    );
+
+  const totalSleep=
+    sleeps.reduce(
+      (a,e)=>a+mins(e.start,e.end),
+      0
+    );
+
+  const avgSleep=
+    sleeps.length
+    ?Math.round(
+      totalSleep/
+      new Set(
+        sleeps.map(e=>dateKey(e.start))
+      ).size
+    )
+    :0;
+
+  let html=`
+
+  <div class="insight">
+
+  <b>Today</b><br>
+
+  ${dur(
+    sleeps
+      .filter(
+        e=>dateKey(e.start)===dateKey(new Date())
+      )
+      .reduce(
+        (a,e)=>a+mins(e.start,e.end),
+        0
+      )
+  )}
+
+  sleep logged and
+
+  ${
+    feeds.filter(
+      e=>dateKey(e.start)===dateKey(new Date())
+    ).length
+  }
+
+  feeds.
+
+  </div>
+
+  `;
+
+  if(days>=7){
+
+    html+=`
+
+    <div class="insight">
+
+    <b>✨ Pattern learning is ready</b><br>
+
+    Littles Log now has 7+ days of data.
+    It can start looking for consistent sleep and
+    feeding times. It will stay quiet when the
+    pattern is too variable.
+
+    </div>
+
+    `;
+
+  }else{
+
+    html+=`
+
+    <div class="insight">
+
+    <b>Learning</b><br>
+
+    No predictions yet. Littles Log waits until
+    7 days of data before suggesting sleep or feed times.
+
+    </div>
+
+    `;
+  }
+
+  if(avgSleep)
+
+    html+=`
+
+    <div class="insight">
+
+    <b>Average sleep</b><br>
+
+    Across the logged days, recorded sleep averages
+    about <b>${dur(avgSleep)}</b> per logged day.
+
+    </div>
+
+    `;
+
+  box.innerHTML=html;
+}
+
+setInterval(()=>{
+  if(data?.baby)
+    render();
+},30000);
+
+if(data.baby)
+  showMain();
+else
+  document.getElementById("setup").classList.remove("hidden");
+
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
-</body></html>
+
+</body>
+</html>
