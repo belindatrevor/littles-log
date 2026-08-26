@@ -19,29 +19,36 @@
   --danger:#a34d4d;
   --shadow:0 4px 20px #4b2b2010;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
 }
+
 button,input,select{font:inherit}
 button{cursor:pointer}
+
 .app{
   max-width:620px;
   margin:auto;
   min-height:100vh;
   padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom));
 }
+
 header{
   padding:22px 0 14px;
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
 }
+
 h1{margin:0;font-size:34px;letter-spacing:-.8px}
 .sub{color:var(--muted);margin-top:5px;font-size:17px}
+
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -50,20 +57,25 @@ h1{margin:0;font-size:34px;letter-spacing:-.8px}
   margin-bottom:14px;
   box-shadow:var(--shadow);
 }
+
 .hidden{display:none!important}
+
 .stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
 }
+
 .stat{
   background:var(--soft);
   border-radius:20px;
   padding:15px 8px;
   text-align:center;
 }
+
 .stat b{display:block;font-size:25px}
 .stat span{display:block;color:var(--muted);margin-top:4px}
+
 .section-title{
   display:flex;
   justify-content:space-between;
@@ -72,11 +84,13 @@ h1{margin:0;font-size:34px;letter-spacing:-.8px}
   font-weight:700;
   margin-bottom:14px;
 }
+
 .actions{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
 }
+
 .action{
   border:0;
   border-radius:20px;
@@ -86,28 +100,35 @@ h1{margin:0;font-size:34px;letter-spacing:-.8px}
   font-weight:700;
   font-size:17px;
 }
+
 .action small{
   display:block;
   color:var(--muted);
   font-weight:500;
   margin-top:6px;
 }
+
 .action.wide{grid-column:1/-1}
+
 .primary{
   background:var(--ink);
   color:white;
 }
+
 .outline{
   background:white;
   border:1px solid var(--line);
 }
+
 .field{margin-bottom:14px}
+
 label{
   display:block;
   color:var(--muted);
   margin-bottom:7px;
   font-size:15px;
 }
+
 input,select{
   width:100%;
   padding:13px 14px;
@@ -117,50 +138,61 @@ input,select{
   color:var(--ink);
   outline:none;
 }
+
 .row{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
+
 .choice-row{
   display:flex;
   gap:9px;
   flex-wrap:wrap;
 }
+
 .choice{
   border:1px solid var(--line);
   background:white;
   border-radius:13px;
   padding:11px 16px;
 }
+
 .choice.active{
   background:var(--ink);
   color:white;
   border-color:var(--ink);
 }
+
+/* Centered pop-up modal */
 .modal{
   position:fixed;
   inset:0;
   background:#342c2a55;
   display:flex;
-  align-items:flex-end;
+  align-items:center;
   justify-content:center;
+  padding:18px;
   z-index:20;
 }
+
 .modal-box{
   width:min(620px,100%);
   background:white;
-  border-radius:26px 26px 0 0;
+  border-radius:26px;
   padding:22px;
   max-height:90vh;
   overflow:auto;
+  box-shadow:0 12px 40px #4b2b2030;
 }
+
 .modal-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:18px;
 }
+
 .close{
   border:0;
   background:var(--soft);
@@ -168,20 +200,35 @@ input,select{
   width:40px;
   height:40px;
 }
+
 .event{
   padding:14px 0;
   border-bottom:1px solid var(--line);
 }
+
 .event:last-child{border-bottom:0}
+
 .event-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
 }
+
 .event-title{font-weight:700}
-.event-time{color:var(--muted);font-size:14px;margin-top:4px}
-.event-meta{color:var(--muted);font-size:14px;margin-top:4px}
+
+.event-time{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:4px;
+}
+
+.event-meta{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:4px;
+}
+
 .edit-btn{
   border:0;
   background:var(--soft);
@@ -189,16 +236,19 @@ input,select{
   border-radius:10px;
   padding:7px 10px;
 }
+
 .history-date{
   font-size:19px;
   font-weight:700;
   margin:16px 0 5px;
 }
+
 .empty{
   text-align:center;
   color:var(--muted);
   padding:25px 10px;
 }
+
 .insight{
   background:var(--soft);
   border-radius:17px;
@@ -206,6 +256,7 @@ input,select{
   margin-top:12px;
   line-height:1.45;
 }
+
 .settings{
   border:0;
   background:white;
@@ -214,6 +265,7 @@ input,select{
   height:44px;
   box-shadow:var(--shadow);
 }
+
 .toast{
   position:fixed;
   left:50%;
@@ -226,6 +278,7 @@ input,select{
   z-index:50;
   display:none;
 }
+
 @media(max-width:480px){
   .actions{grid-template-columns:1fr}
   .action.wide{grid-column:auto}
@@ -235,6 +288,7 @@ input,select{
 </head>
 
 <body>
+
 <div id="setup" class="app hidden">
   <div class="card" style="margin-top:12vh">
     <h1>Littles Log</h1>
@@ -269,6 +323,7 @@ input,select{
 </div>
 
 <div id="main" class="app hidden">
+
   <header>
     <div>
       <h1>Littles Log</h1>
@@ -279,25 +334,31 @@ input,select{
 
   <div class="card">
     <div class="stats">
+
       <div class="stat">
         <b id="sleepTotal">0m</b>
         <span>sleep today</span>
       </div>
+
       <div class="stat">
         <b id="feedTotal">0m</b>
         <span>feeding today</span>
       </div>
+
       <div class="stat">
         <b id="diaperTotal">0</b>
         <span>nappies today</span>
       </div>
+
     </div>
   </div>
 
   <div class="card">
+
     <div class="section-title">Quick log</div>
 
     <div class="actions">
+
       <button id="sleepBtn" class="action" onclick="toggleSleep()">
         🌙 <span id="sleepBtnText">Start Sleep</span>
         <small id="sleepBtnSub">tap when she falls asleep</small>
@@ -322,41 +383,57 @@ input,select{
         📖 History
         <small>view and edit previous entries</small>
       </button>
+
     </div>
   </div>
 
   <div class="card">
+
     <div class="section-title">
       <span>Today</span>
       <span id="babyDisplay" class="sub"></span>
     </div>
+
     <div id="todayEvents"></div>
+
   </div>
 
   <div class="card">
+
     <div class="section-title">Little Log insights</div>
+
     <div id="insights">
-      <div class="empty">Keep logging for 7 days and Littles Log will start looking for patterns.</div>
+      <div class="empty">
+        Keep logging for 7 days and Littles Log will start looking for patterns.
+      </div>
     </div>
+
   </div>
+
 </div>
 
 <div id="modal" class="modal hidden">
+
   <div class="modal-box">
+
     <div class="modal-head">
       <h2 id="modalTitle" style="margin:0">Add entry</h2>
       <button class="close" onclick="closeModal()">×</button>
     </div>
+
     <div id="modalContent"></div>
+
   </div>
+
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
+
 const KEY="littlesLog_v3";
 
-let data = JSON.parse(localStorage.getItem(KEY) || "null");
+let data=JSON.parse(localStorage.getItem(KEY)||"null");
 
 let activeSleep=null;
 let activeFeed=null;
@@ -378,7 +455,9 @@ function localDateValue(date=new Date()){
 
 function formatDateTime(v){
   if(!v)return "";
+
   const d=new Date(v);
+
   return d.toLocaleString([],{
     day:"numeric",
     month:"short",
@@ -389,6 +468,7 @@ function formatDateTime(v){
 
 function formatDate(v){
   const d=new Date(v+"T12:00:00");
+
   return d.toLocaleDateString([],{
     weekday:"long",
     day:"numeric",
@@ -397,26 +477,40 @@ function formatDate(v){
 }
 
 function minutesBetween(a,b){
-  return Math.max(0,Math.round((new Date(b)-new Date(a))/60000));
+  return Math.max(
+    0,
+    Math.round((new Date(b)-new Date(a))/60000)
+  );
 }
 
 function durationText(mins){
   mins=Math.max(0,Math.round(mins||0));
+
   const h=Math.floor(mins/60);
   const m=mins%60;
+
   if(h)return `${h}h ${m}m`;
+
   return `${m}m`;
 }
 
 function toast(msg){
+
   const t=document.getElementById("toast");
+
   t.textContent=msg;
   t.style.display="block";
+
   clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>t.style.display="none",2200);
+
+  window.toastTimer=setTimeout(
+    ()=>t.style.display="none",
+    2200
+  );
 }
 
 function startApp(){
+
   const profile={
     name:document.getElementById("babyName").value.trim(),
     dob:document.getElementById("dob").value,
@@ -435,12 +529,15 @@ function startApp(){
 }
 
 function showMain(){
+
   document.getElementById("setup").classList.add("hidden");
   document.getElementById("main").classList.remove("hidden");
+
   render();
 }
 
 function render(){
+
   if(!data)return;
 
   const today=localDateValue();
@@ -452,7 +549,8 @@ function render(){
       month:"long"
     });
 
-  document.getElementById("babyDisplay").textContent=data.baby.name||"";
+  document.getElementById("babyDisplay").textContent=
+    data.baby.name||"";
 
   const todayEvents=data.events.filter(e=>{
     return localDateValue(new Date(e.start))===today;
@@ -463,93 +561,159 @@ function render(){
   let nappies=0;
 
   todayEvents.forEach(e=>{
+
     if(e.type==="sleep"){
-      sleep+=minutesBetween(e.start,e.end||nowISO());
+      sleep+=minutesBetween(
+        e.start,
+        e.end||nowISO()
+      );
     }
+
     if(e.type==="feed"){
-      feed+=minutesBetween(e.start,e.end||nowISO());
+      feed+=minutesBetween(
+        e.start,
+        e.end||nowISO()
+      );
     }
-    if(e.type==="diaper")nappies++;
+
+    if(e.type==="diaper"){
+      nappies++;
+    }
+
   });
 
-  document.getElementById("sleepTotal").textContent=durationText(sleep);
-  document.getElementById("feedTotal").textContent=durationText(feed);
-  document.getElementById("diaperTotal").textContent=nappies;
+  document.getElementById("sleepTotal").textContent=
+    durationText(sleep);
+
+  document.getElementById("feedTotal").textContent=
+    durationText(feed);
+
+  document.getElementById("diaperTotal").textContent=
+    nappies;
 
   renderToday(todayEvents);
   renderInsights();
 }
 
 function renderToday(events){
+
   const box=document.getElementById("todayEvents");
 
   if(!events.length){
-    box.innerHTML='<div class="empty">Nothing logged yet. Your baby\'s day will appear here.</div>';
+
+    box.innerHTML=
+      '<div class="empty">Nothing logged yet. Your baby\'s day will appear here.</div>';
+
     return;
   }
 
-  const sorted=[...events].sort((a,b)=>new Date(b.start)-new Date(a.start));
+  const sorted=[...events].sort(
+    (a,b)=>new Date(b.start)-new Date(a.start)
+  );
 
   box.innerHTML=sorted.map(eventHTML).join("");
 }
 
 function eventHTML(e){
+
   let title="";
   let meta="";
 
   if(e.type==="sleep"){
+
     title=e.end?"🌙 Sleep":"🌙 Sleeping";
+
     meta=e.end
       ? `${formatDateTime(e.start)} → ${formatDateTime(e.end)} · ${durationText(minutesBetween(e.start,e.end))}`
       : `Started ${formatDateTime(e.start)}`;
   }
 
   if(e.type==="feed"){
+
     title=`🍼 ${e.feedType||"Feed"}`;
 
     const parts=[];
 
     if(e.breastSide){
-      parts.push(e.breastSide==="left"?"Left breast":"Right breast");
+      parts.push(
+        e.breastSide==="left"
+          ?"Left breast"
+          :"Right breast"
+      );
     }
 
     if(e.amount){
-      parts.push(`${e.amount} ${e.unit||"ml"}`);
+      parts.push(
+        `${e.amount} ${e.unit||"ml"}`
+      );
     }
 
     if(e.end){
-      parts.push(durationText(minutesBetween(e.start,e.end)));
-      meta=`${formatDateTime(e.start)} → ${formatDateTime(e.end)}`;
+
+      parts.push(
+        durationText(
+          minutesBetween(e.start,e.end)
+        )
+      );
+
+      meta=
+        `${formatDateTime(e.start)} → ${formatDateTime(e.end)}`;
+
     }else{
-      meta=`Started ${formatDateTime(e.start)}`;
+
+      meta=
+        `Started ${formatDateTime(e.start)}`;
     }
 
-    if(parts.length)meta+=" · "+parts.join(" · ");
+    if(parts.length){
+      meta+=" · "+parts.join(" · ");
+    }
   }
 
   if(e.type==="diaper"){
+
     title=`🧷 Nappy · ${capitalize(e.kind)}`;
+
     meta=formatDateTime(e.start);
   }
 
   return `
     <div class="event">
+
       <div class="event-head">
+
         <div>
-          <div class="event-title">${escapeHTML(title)}</div>
-          <div class="event-meta">${escapeHTML(meta)}</div>
+
+          <div class="event-title">
+            ${escapeHTML(title)}
+          </div>
+
+          <div class="event-meta">
+            ${escapeHTML(meta)}
+          </div>
+
         </div>
-        <button class="edit-btn" onclick="editEvent('${e.id}')">Edit</button>
+
+        <button
+          class="edit-btn"
+          onclick="editEvent('${e.id}')">
+          Edit
+        </button>
+
       </div>
+
     </div>
   `;
 }
 
 function capitalize(v){
-  return v?v.charAt(0).toUpperCase()+v.slice(1):"";
+  return v
+    ?v.charAt(0).toUpperCase()+v.slice(1)
+    :"";
 }
 
 function escapeHTML(v){
+
   return String(v??"")
     .replaceAll("&","&amp;")
     .replaceAll("<","&lt;")
@@ -559,14 +723,24 @@ function escapeHTML(v){
 }
 
 function toggleSleep(){
+
   if(activeSleep){
+
     activeSleep.end=nowISO();
     activeSleep=null;
+
     save();
-    document.getElementById("sleepBtnText").textContent="Start Sleep";
-    document.getElementById("sleepBtnSub").textContent="tap when she falls asleep";
+
+    document.getElementById("sleepBtnText")
+      .textContent="Start Sleep";
+
+    document.getElementById("sleepBtnSub")
+      .textContent="tap when she falls asleep";
+
     render();
+
     toast("Sleep ended");
+
     return;
   }
 
@@ -577,24 +751,37 @@ function toggleSleep(){
   };
 
   data.events.push(activeSleep);
+
   save();
 
-  document.getElementById("sleepBtnText").textContent="Wake Up";
-  document.getElementById("sleepBtnSub").textContent="tap when she wakes";
+  document.getElementById("sleepBtnText")
+    .textContent="Wake Up";
+
+  document.getElementById("sleepBtnSub")
+    .textContent="tap when she wakes";
+
   render();
 }
 
 function toggleFeed(){
+
   if(activeFeed){
+
     activeFeed.end=nowISO();
     activeFeed=null;
+
     save();
 
-    document.getElementById("feedBtnText").textContent="Start Feed";
-    document.getElementById("feedBtnSub").textContent="tap when feeding starts";
+    document.getElementById("feedBtnText")
+      .textContent="Start Feed";
+
+    document.getElementById("feedBtnSub")
+      .textContent="tap when feeding starts";
 
     render();
+
     toast("Feed ended");
+
     return;
   }
 
@@ -602,68 +789,133 @@ function toggleFeed(){
 }
 
 function openFeedStart(){
-  document.getElementById("modalTitle").textContent="Start Feed";
+
+  document.getElementById("modalTitle")
+    .textContent="Start Feed";
 
   document.getElementById("modalContent").innerHTML=`
+
     <div class="field">
+
       <label>Feed type</label>
-      <select id="feedType" onchange="feedTypeChanged()">
+
+      <select
+        id="feedType"
+        onchange="feedTypeChanged()">
+
         <option value="Breast">Breast</option>
         <option value="Bottle">Bottle</option>
         <option value="Expressed">Expressed</option>
         <option value="Other">Other</option>
+
       </select>
+
     </div>
 
     <div id="breastOptions">
+
       <div class="field">
+
         <label>Breast</label>
+
         <div class="choice-row">
-          <button class="choice active" id="leftBreast" onclick="chooseBreast('left')">Left</button>
-          <button class="choice" id="rightBreast" onclick="chooseBreast('right')">Right</button>
+
+          <button
+            class="choice active"
+            id="leftBreast"
+            onclick="chooseBreast('left')">
+            Left
+          </button>
+
+          <button
+            class="choice"
+            id="rightBreast"
+            onclick="chooseBreast('right')">
+            Right
+          </button>
+
         </div>
+
       </div>
+
     </div>
 
     <div id="bottleOptions" class="hidden">
+
       <div class="field">
+
         <label>Bottle amount</label>
+
         <div class="row">
-          <input id="bottleAmount" type="number" min="0" step="1" placeholder="Optional">
+
+          <input
+            id="bottleAmount"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="Optional">
+
           <select id="bottleUnit">
             <option value="ml">ml</option>
             <option value="oz">oz</option>
           </select>
+
         </div>
+
       </div>
+
     </div>
 
-    <button class="action primary wide" onclick="startSelectedFeed()">Start Feed</button>
+    <button
+      class="action primary wide"
+      onclick="startSelectedFeed()">
+      Start Feed
+    </button>
   `;
 
   window.selectedBreast="left";
+
   openModal();
 }
 
 function feedTypeChanged(){
+
   const type=document.getElementById("feedType").value;
 
   document.getElementById("breastOptions")
-    .classList.toggle("hidden",type!=="Breast");
+    .classList.toggle(
+      "hidden",
+      type!=="Breast"
+    );
 
   document.getElementById("bottleOptions")
-    .classList.toggle("hidden",type!=="Bottle");
+    .classList.toggle(
+      "hidden",
+      type!=="Bottle"
+    );
 }
 
 function chooseBreast(side){
+
   window.selectedBreast=side;
 
-  document.getElementById("leftBreast").classList.toggle("active",side==="left");
-  document.getElementById("rightBreast").classList.toggle("active",side==="right");
+  document.getElementById("leftBreast")
+    .classList.toggle(
+      "active",
+      side==="left"
+    );
+
+  document.getElementById("rightBreast")
+    .classList.toggle(
+      "active",
+      side==="right"
+    );
 }
 
 function startSelectedFeed(){
-  const type=document.getElementById("feedType").value;
+
+  const type=
+    document.getElementById("feedType").value;
 
   activeFeed={
     id:crypto.randomUUID(),
@@ -673,43 +925,76 @@ function startSelectedFeed(){
   };
 
   if(type==="Breast"){
-    activeFeed.breastSide=window.selectedBreast||"left";
+
+    activeFeed.breastSide=
+      window.selectedBreast||"left";
   }
 
   if(type==="Bottle"){
-    const amount=document.getElementById("bottleAmount").value;
-    const unit=document.getElementById("bottleUnit").value;
+
+    const amount=
+      document.getElementById("bottleAmount").value;
+
+    const unit=
+      document.getElementById("bottleUnit").value;
 
     if(amount){
+
       activeFeed.amount=Number(amount);
       activeFeed.unit=unit;
     }
   }
 
   data.events.push(activeFeed);
+
   save();
   closeModal();
 
-  document.getElementById("feedBtnText").textContent="End Feed";
-  document.getElementById("feedBtnSub").textContent=
-    type==="Breast"
-      ? `${capitalize(activeFeed.breastSide)} breast · tap when finished`
-      : `${type} · tap when finished`;
+  document.getElementById("feedBtnText")
+    .textContent="End Feed";
+
+  document.getElementById("feedBtnSub")
+    .textContent=
+      type==="Breast"
+        ? `${capitalize(activeFeed.breastSide)} breast · tap when finished`
+        : `${type} · tap when finished`;
 
   render();
 }
 
 function openDiaper(){
-  document.getElementById("modalTitle").textContent="Nappy";
+
+  document.getElementById("modalTitle")
+    .textContent="Nappy";
 
   document.getElementById("modalContent").innerHTML=`
+
     <div class="field">
+
       <label>Choose</label>
+
       <div class="choice-row">
-        <button class="choice" onclick="saveDiaper('wet')">💧 Wet</button>
-        <button class="choice" onclick="saveDiaper('dirty')">💩 Dirty</button>
-        <button class="choice" onclick="saveDiaper('both')">💧💩 Both</button>
+
+        <button
+          class="choice"
+          onclick="saveDiaper('wet')">
+          💧 Wet
+        </button>
+
+        <button
+          class="choice"
+          onclick="saveDiaper('dirty')">
+          💩 Dirty
+        </button>
+
+        <button
+          class="choice"
+          onclick="saveDiaper('both')">
+          💧💩 Both
+        </button>
+
       </div>
+
     </div>
   `;
 
@@ -717,207 +1002,435 @@ function openDiaper(){
 }
 
 function saveDiaper(kind){
+
   data.events.push({
+
     id:crypto.randomUUID(),
     type:"diaper",
     kind,
     start:nowISO()
+
   });
 
   save();
   closeModal();
   render();
+
   toast("Nappy logged");
 }
 
 function openManual(editId=null){
-  const existing=editId
-    ? data.events.find(e=>e.id===editId)
-    : null;
 
-  document.getElementById("modalTitle").textContent=
-    existing?"Edit Entry":"Add Past Entry";
+  const existing=editId
+    ?data.events.find(e=>e.id===editId)
+    :null;
+
+  document.getElementById("modalTitle")
+    .textContent=
+      existing
+        ?"Edit Entry"
+        :"Add Past Entry";
 
   document.getElementById("modalContent").innerHTML=`
+
     <div class="field">
+
       <label>Type</label>
-      <select id="manualType" onchange="manualTypeChanged()">
-        <option value="sleep" ${existing?.type==="sleep"?"selected":""}>Sleep</option>
-        <option value="feed" ${existing?.type==="feed"?"selected":""}>Feed</option>
-        <option value="diaper" ${existing?.type==="diaper"?"selected":""}>Nappy</option>
+
+      <select
+        id="manualType"
+        onchange="manualTypeChanged()">
+
+        <option
+          value="sleep"
+          ${existing?.type==="sleep"?"selected":""}>
+          Sleep
+        </option>
+
+        <option
+          value="feed"
+          ${existing?.type==="feed"?"selected":""}>
+          Feed
+        </option>
+
+        <option
+          value="diaper"
+          ${existing?.type==="diaper"?"selected":""}>
+          Nappy
+        </option>
+
       </select>
+
     </div>
 
     <div id="manualFields"></div>
 
-    <button class="action primary wide" onclick="saveManual('${editId||""}')">
+    <button
+      class="action primary wide"
+      onclick="saveManual('${editId||""}')">
+
       ${existing?"Save Changes":"Add Entry"}
+
     </button>
 
-    ${existing?`
-      <button class="action wide" style="margin-top:10px;background:#fff0f0;color:var(--danger)"
-        onclick="deleteEvent('${existing.id}')">
-        Delete Entry
-      </button>`:""}
+    ${
+      existing
+        ?`
+          <button
+            class="action wide"
+            style="margin-top:10px;background:#fff0f0;color:var(--danger)"
+            onclick="deleteEvent('${existing.id}')">
+            Delete Entry
+          </button>
+        `
+        :""
+    }
+
   `;
 
   window.manualExisting=existing;
+
   openModal();
+
   manualTypeChanged();
 }
 
 function manualTypeChanged(){
-  const type=document.getElementById("manualType").value;
+
+  const type=
+    document.getElementById("manualType").value;
+
   const e=window.manualExisting;
 
   if(type==="sleep"){
+
     document.getElementById("manualFields").innerHTML=`
+
       <div class="row">
+
         <div class="field">
+
           <label>Start</label>
-          <input id="manualStart" type="datetime-local" value="${toLocalInput(e?.start)}">
+
+          <input
+            id="manualStart"
+            type="datetime-local"
+            value="${toLocalInput(e?.start)}">
+
         </div>
+
         <div class="field">
+
           <label>End</label>
-          <input id="manualEnd" type="datetime-local" value="${toLocalInput(e?.end)}">
+
+          <input
+            id="manualEnd"
+            type="datetime-local"
+            value="${toLocalInput(e?.end)}">
+
         </div>
+
       </div>
     `;
   }
 
   if(type==="feed"){
+
     document.getElementById("manualFields").innerHTML=`
+
       <div class="field">
+
         <label>Feed type</label>
-        <select id="manualFeedType" onchange="manualFeedChanged()">
-          <option value="Breast" ${e?.feedType==="Breast"?"selected":""}>Breast</option>
-          <option value="Bottle" ${e?.feedType==="Bottle"?"selected":""}>Bottle</option>
-          <option value="Expressed" ${e?.feedType==="Expressed"?"selected":""}>Expressed</option>
-          <option value="Other" ${e?.feedType==="Other"?"selected":""}>Other</option>
+
+        <select
+          id="manualFeedType"
+          onchange="manualFeedChanged()">
+
+          <option
+            value="Breast"
+            ${e?.feedType==="Breast"?"selected":""}>
+            Breast
+          </option>
+
+          <option
+            value="Bottle"
+            ${e?.feedType==="Bottle"?"selected":""}>
+            Bottle
+          </option>
+
+          <option
+            value="Expressed"
+            ${e?.feedType==="Expressed"?"selected":""}>
+            Expressed
+          </option>
+
+          <option
+            value="Other"
+            ${e?.feedType==="Other"?"selected":""}>
+            Other
+          </option>
+
         </select>
+
       </div>
 
-      <div id="manualBreastFields" class="${e?.feedType && e.feedType!=="Breast"?"hidden":""}">
+      <div
+        id="manualBreastFields"
+        class="${e?.feedType && e.feedType!=="Breast"?"hidden":""}">
+
         <div class="field">
+
           <label>Breast</label>
+
           <div class="choice-row">
-            <button type="button" id="manualLeft" class="choice ${e?.breastSide!=="right"?"active":""}"
-              onclick="manualBreast('left')">Left</button>
-            <button type="button" id="manualRight" class="choice ${e?.breastSide==="right"?"active":""}"
-              onclick="manualBreast('right')">Right</button>
+
+            <button
+              type="button"
+              id="manualLeft"
+              class="choice ${e?.breastSide!=="right"?"active":""}"
+              onclick="manualBreast('left')">
+              Left
+            </button>
+
+            <button
+              type="button"
+              id="manualRight"
+              class="choice ${e?.breastSide==="right"?"active":""}"
+              onclick="manualBreast('right')">
+              Right
+            </button>
+
           </div>
+
         </div>
+
       </div>
 
-      <div id="manualBottleFields" class="${e?.feedType!=="Bottle"?"hidden":""}">
+      <div
+        id="manualBottleFields"
+        class="${e?.feedType!=="Bottle"?"hidden":""}">
+
         <div class="field">
+
           <label>Bottle amount</label>
+
           <div class="row">
-            <input id="manualAmount" type="number" min="0" step="1"
-              value="${e?.amount??""}" placeholder="Optional">
+
+            <input
+              id="manualAmount"
+              type="number"
+              min="0"
+              step="1"
+              value="${e?.amount??""}"
+              placeholder="Optional">
+
             <select id="manualUnit">
-              <option value="ml" ${e?.unit!=="oz"?"selected":""}>ml</option>
-              <option value="oz" ${e?.unit==="oz"?"selected":""}>oz</option>
+
+              <option
+                value="ml"
+                ${e?.unit!=="oz"?"selected":""}>
+                ml
+              </option>
+
+              <option
+                value="oz"
+                ${e?.unit==="oz"?"selected":""}>
+                oz
+              </option>
+
             </select>
+
           </div>
+
         </div>
+
       </div>
 
       <div class="row">
+
         <div class="field">
+
           <label>Start</label>
-          <input id="manualStart" type="datetime-local" value="${toLocalInput(e?.start)}">
+
+          <input
+            id="manualStart"
+            type="datetime-local"
+            value="${toLocalInput(e?.start)}">
+
         </div>
+
         <div class="field">
+
           <label>End</label>
-          <input id="manualEnd" type="datetime-local" value="${toLocalInput(e?.end)}">
+
+          <input
+            id="manualEnd"
+            type="datetime-local"
+            value="${toLocalInput(e?.end)}">
+
         </div>
+
       </div>
     `;
-    window.manualBreastSide=e?.breastSide||"left";
+
+    window.manualBreastSide=
+      e?.breastSide||"left";
   }
 
   if(type==="diaper"){
+
     document.getElementById("manualFields").innerHTML=`
+
       <div class="field">
+
         <label>Nappy</label>
+
         <div class="choice-row">
-          <button type="button" id="wetChoice" class="choice ${e?.kind==="wet"?"active":""}"
-            onclick="manualDiaper('wet')">💧 Wet</button>
-          <button type="button" id="dirtyChoice" class="choice ${e?.kind==="dirty"?"active":""}"
-            onclick="manualDiaper('dirty')">💩 Dirty</button>
-          <button type="button" id="bothChoice" class="choice ${e?.kind==="both"?"active":""}"
-            onclick="manualDiaper('both')">💧💩 Both</button>
+
+          <button
+            type="button"
+            id="wetChoice"
+            class="choice ${e?.kind==="wet"?"active":""}"
+            onclick="manualDiaper('wet')">
+            💧 Wet
+          </button>
+
+          <button
+            type="button"
+            id="dirtyChoice"
+            class="choice ${e?.kind==="dirty"?"active":""}"
+            onclick="manualDiaper('dirty')">
+            💩 Dirty
+          </button>
+
+          <button
+            type="button"
+            id="bothChoice"
+            class="choice ${e?.kind==="both"?"active":""}"
+            onclick="manualDiaper('both')">
+            💧💩 Both
+          </button>
+
         </div>
+
       </div>
 
       <div class="field">
+
         <label>Date & time</label>
-        <input id="manualStart" type="datetime-local" value="${toLocalInput(e?.start)}">
+
+        <input
+          id="manualStart"
+          type="datetime-local"
+          value="${toLocalInput(e?.start)}">
+
       </div>
     `;
 
-    window.manualDiaperKind=e?.kind||"wet";
+    window.manualDiaperKind=
+      e?.kind||"wet";
   }
 }
 
 function manualFeedChanged(){
-  const type=document.getElementById("manualFeedType").value;
+
+  const type=
+    document.getElementById("manualFeedType").value;
 
   document.getElementById("manualBreastFields")
-    .classList.toggle("hidden",type!=="Breast");
+    .classList.toggle(
+      "hidden",
+      type!=="Breast"
+    );
 
   document.getElementById("manualBottleFields")
-    .classList.toggle("hidden",type!=="Bottle");
+    .classList.toggle(
+      "hidden",
+      type!=="Bottle"
+    );
 }
 
 function manualBreast(side){
+
   window.manualBreastSide=side;
-  document.getElementById("manualLeft").classList.toggle("active",side==="left");
-  document.getElementById("manualRight").classList.toggle("active",side==="right");
+
+  document.getElementById("manualLeft")
+    .classList.toggle(
+      "active",
+      side==="left"
+    );
+
+  document.getElementById("manualRight")
+    .classList.toggle(
+      "active",
+      side==="right"
+    );
 }
 
 function manualDiaper(kind){
+
   window.manualDiaperKind=kind;
 
   ["wet","dirty","both"].forEach(k=>{
-    const el=document.getElementById(k+"Choice");
-    if(el)el.classList.toggle("active",k===kind);
+
+    const el=
+      document.getElementById(k+"Choice");
+
+    if(el){
+      el.classList.toggle(
+        "active",
+        k===kind
+      );
+    }
+
   });
 }
 
 function toLocalInput(v){
+
   if(!v)return "";
 
   const d=new Date(v);
-  const pad=n=>String(n).padStart(2,"0");
+
+  const pad=n=>
+    String(n).padStart(2,"0");
 
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 function fromLocalInput(v){
+
   if(!v)return null;
+
   return new Date(v).toISOString();
 }
 
 function saveManual(editId){
-  const type=document.getElementById("manualType").value;
+
+  const type=
+    document.getElementById("manualType").value;
 
   let e=editId
-    ? data.events.find(x=>x.id===editId)
-    : {
+    ?data.events.find(x=>x.id===editId)
+    :{
         id:crypto.randomUUID(),
         type
       };
 
   e.type=type;
 
-  const start=document.getElementById("manualStart")?.value;
+  const start=
+    document.getElementById("manualStart")?.value;
+
   e.start=fromLocalInput(start);
 
   if(type==="sleep"){
-    const end=document.getElementById("manualEnd")?.value;
+
+    const end=
+      document.getElementById("manualEnd")?.value;
+
     e.end=fromLocalInput(end);
+
     delete e.feedType;
     delete e.breastSide;
     delete e.amount;
@@ -926,29 +1439,52 @@ function saveManual(editId){
   }
 
   if(type==="feed"){
-    e.feedType=document.getElementById("manualFeedType").value;
-    e.end=fromLocalInput(document.getElementById("manualEnd").value);
+
+    e.feedType=
+      document.getElementById("manualFeedType").value;
+
+    e.end=
+      fromLocalInput(
+        document.getElementById("manualEnd").value
+      );
 
     delete e.kind;
 
     if(e.feedType==="Breast"){
-      e.breastSide=window.manualBreastSide||"left";
+
+      e.breastSide=
+        window.manualBreastSide||"left";
+
     }else{
+
       delete e.breastSide;
     }
 
     if(e.feedType==="Bottle"){
-      const amount=document.getElementById("manualAmount").value;
-      e.amount=amount?Number(amount):null;
-      e.unit=document.getElementById("manualUnit").value;
+
+      const amount=
+        document.getElementById("manualAmount").value;
+
+      e.amount=
+        amount
+          ?Number(amount)
+          :null;
+
+      e.unit=
+        document.getElementById("manualUnit").value;
+
     }else{
+
       delete e.amount;
       delete e.unit;
     }
   }
 
   if(type==="diaper"){
-    e.kind=window.manualDiaperKind||"wet";
+
+    e.kind=
+      window.manualDiaperKind||"wet";
+
     delete e.end;
     delete e.feedType;
     delete e.breastSide;
@@ -957,21 +1493,35 @@ function saveManual(editId){
   }
 
   if(!e.start){
+
     toast("Please choose a time");
+
     return;
   }
 
-  if(e.end && new Date(e.end)<new Date(e.start)){
+  if(
+    e.end &&
+    new Date(e.end)<new Date(e.start)
+  ){
+
     toast("End time must be after start time");
+
     return;
   }
 
-  if(!editId)data.events.push(e);
+  if(!editId){
+    data.events.push(e);
+  }
 
   save();
   closeModal();
   render();
-  toast(editId?"Entry updated":"Entry added");
+
+  toast(
+    editId
+      ?"Entry updated"
+      :"Entry added"
+  );
 }
 
 function editEvent(id){
@@ -979,154 +1529,275 @@ function editEvent(id){
 }
 
 function deleteEvent(id){
+
   if(!confirm("Delete this entry?"))return;
 
-  data.events=data.events.filter(e=>e.id!==id);
+  data.events=
+    data.events.filter(e=>e.id!==id);
 
-  if(activeSleep?.id===id)activeSleep=null;
-  if(activeFeed?.id===id)activeFeed=null;
+  if(activeSleep?.id===id){
+    activeSleep=null;
+  }
+
+  if(activeFeed?.id===id){
+    activeFeed=null;
+  }
 
   save();
   closeModal();
   render();
+
   toast("Entry deleted");
 }
 
 function openHistory(){
-  document.getElementById("modalTitle").textContent="History";
+
+  document.getElementById("modalTitle")
+    .textContent="History";
 
   const grouped={};
 
   [...data.events]
-    .sort((a,b)=>new Date(b.start)-new Date(a.start))
+    .sort(
+      (a,b)=>new Date(b.start)-new Date(a.start)
+    )
     .forEach(e=>{
-      const day=localDateValue(new Date(e.start));
-      if(!grouped[day])grouped[day]=[];
+
+      const day=
+        localDateValue(new Date(e.start));
+
+      if(!grouped[day]){
+        grouped[day]=[];
+      }
+
       grouped[day].push(e);
     });
 
   const days=Object.keys(grouped);
 
   if(!days.length){
+
     document.getElementById("modalContent").innerHTML=
       '<div class="empty">No history yet.</div>';
+
     openModal();
+
     return;
   }
 
-  document.getElementById("modalContent").innerHTML=days.map(day=>`
-    <div class="history-date">${formatDate(day)}</div>
-    ${grouped[day].map(eventHTML).join("")}
-  `).join("");
+  document.getElementById("modalContent").innerHTML=
+    days.map(day=>`
+
+      <div class="history-date">
+        ${formatDate(day)}
+      </div>
+
+      ${grouped[day].map(eventHTML).join("")}
+
+    `).join("");
 
   openModal();
 }
 
 function openSettings(){
-  document.getElementById("modalTitle").textContent="Settings";
+
+  document.getElementById("modalTitle")
+    .textContent="Settings";
 
   document.getElementById("modalContent").innerHTML=`
+
     <div class="field">
+
       <label>Baby's name</label>
-      <input id="settingsName" value="${escapeHTML(data.baby.name||"")}">
+
+      <input
+        id="settingsName"
+        value="${escapeHTML(data.baby.name||"")}">
+
     </div>
 
     <div class="field">
+
       <label>Notifications</label>
+
       <select id="notificationMode">
-        <option value="off">Off</option>
-        <option value="day">Day only</option>
-        <option value="all">Day and night</option>
+
+        <option value="off">
+          Off
+        </option>
+
+        <option value="day">
+          Day only
+        </option>
+
+        <option value="all">
+          Day and night
+        </option>
+
       </select>
+
     </div>
 
-    <button class="action primary wide" onclick="saveSettings()">Save</button>
+    <button
+      class="action primary wide"
+      onclick="saveSettings()">
+      Save
+    </button>
 
-    <button class="action outline wide" style="margin-top:10px" onclick="closeModal()">
+    <button
+      class="action outline wide"
+      style="margin-top:10px"
+      onclick="closeModal()">
       Cancel
     </button>
+
   `;
 
   openModal();
 }
 
 function saveSettings(){
-  data.baby.name=document.getElementById("settingsName").value.trim();
-  data.settings=data.settings||{};
-  data.settings.notificationMode=document.getElementById("notificationMode").value;
+
+  data.baby.name=
+    document.getElementById("settingsName")
+      .value.trim();
+
+  data.settings=
+    data.settings||{};
+
+  data.settings.notificationMode=
+    document.getElementById("notificationMode")
+      .value;
 
   save();
   closeModal();
   render();
+
   toast("Settings saved");
 }
 
 function openModal(){
-  document.getElementById("modal").classList.remove("hidden");
+
+  document.getElementById("modal")
+    .classList.remove("hidden");
 }
 
 function closeModal(){
-  document.getElementById("modal").classList.add("hidden");
+
+  document.getElementById("modal")
+    .classList.add("hidden");
 }
 
 function renderInsights(){
-  const box=document.getElementById("insights");
 
-  const uniqueDays=new Set(
-    data.events.map(e=>localDateValue(new Date(e.start)))
-  );
+  const box=
+    document.getElementById("insights");
+
+  const uniqueDays=
+    new Set(
+      data.events.map(
+        e=>localDateValue(new Date(e.start))
+      )
+    );
 
   if(uniqueDays.size<7){
+
     box.innerHTML=`
+
       <div class="insight">
+
         <b>Learning your baby's rhythm</b><br>
+
         Littles Log is simply collecting what you log for now.
         After 7 days it can start looking for useful patterns.
+
         <br><br>
+
         <b>${uniqueDays.size}/7 days logged.</b>
+
       </div>
+
     `;
+
     return;
   }
 
-  const sleepEvents=data.events.filter(e=>e.type==="sleep"&&e.end);
+  const sleepEvents=
+    data.events.filter(
+      e=>e.type==="sleep"&&e.end
+    );
 
   if(!sleepEvents.length){
+
     box.innerHTML=`
+
       <div class="insight">
-        Keep logging sleep and feeds and Littles Log will look for patterns.
+
+        Keep logging sleep and feeds and Littles Log
+        will look for patterns.
+
       </div>
+
     `;
+
     return;
   }
 
-  const durations=sleepEvents.map(e=>minutesBetween(e.start,e.end));
+  const durations=
+    sleepEvents.map(
+      e=>minutesBetween(e.start,e.end)
+    );
+
   const avg=Math.round(
-    durations.reduce((a,b)=>a+b,0)/durations.length
+    durations.reduce((a,b)=>a+b,0)/
+    durations.length
   );
 
   box.innerHTML=`
+
     <div class="insight">
+
       <b>Average sleep</b><br>
+
       Across the logged days, recorded sleep averages
       about <b>${durationText(avg)}</b> per logged sleep.
+
     </div>
+
   `;
 }
 
-document.getElementById("modal").addEventListener("click",e=>{
-  if(e.target.id==="modal")closeModal();
-});
+document
+  .getElementById("modal")
+  .addEventListener("click",e=>{
+
+    if(e.target.id==="modal"){
+      closeModal();
+    }
+
+  });
 
 if(data?.baby){
+
   showMain();
+
 }else{
-  document.getElementById("setup").classList.remove("hidden");
+
+  document
+    .getElementById("setup")
+    .classList
+    .remove("hidden");
 }
 
 setInterval(()=>{
-  if(activeSleep||activeFeed)render();
+
+  if(activeSleep||activeFeed){
+    render();
+  }
+
 },30000);
+
 </script>
+
 </body>
 </html>
