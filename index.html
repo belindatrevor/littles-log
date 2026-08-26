@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f5">
+<link rel="manifest" href="manifest.json">
+<title>Littles Log</title>
+<style>
+:root{--bg:#fff8f5;--card:#fff;--ink:#342c2a;--muted:#8c7e78;--accent:#c98f7d;--soft:#f5e8e2;--line:#eee1db}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom))}
+header{padding:28px 4px 18px;display:flex;justify-content:space-between;align-items:center}h1{font-size:30px;margin:0;font-weight:700;letter-spacing:-.8px}.date{color:var(--muted);font-size:14px;margin-top:4px}
+.iconbtn{border:0;background:var(--card);width:42px;height:42px;border-radius:14px;font-size:19px;box-shadow:0 2px 12px #4b2b2110}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 20px #4b2b2108}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--soft);border-radius:16px;padding:12px 8px;text-align:center}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.action{border:0;border-radius:20px;padding:18px 10px;background:var(--soft);color:var(--ink);font-size:15px;font-weight:700}.action small{display:block;font-weight:500;color:var(--muted);margin-top:4px}.action.active{background:#ead2c8}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.event{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border-bottom:0}.emoji{width:38px;height:38px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:18px}.eventmain{flex:1}.eventmain strong{font-size:14px}.eventmain div{font-size:12px;color:var(--muted);margin-top:3px}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:13px}
+.modal{position:fixed;inset:0;background:#342c2a55;display:none;align-items:flex-end;justify-content:center;padding:12px}.sheet{background:var(--card);width:min(520px,100%);border-radius:26px;padding:22px}.sheet h2{margin:0 0 16px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;font-size:16px}.sheet button{width:100%;padding:14px;border:0;border-radius:14px;background:var(--accent);color:white;font-weight:700;font-size:16px;margin-top:8px}
+#setup{display:none}.setupbox{margin-top:15vh}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="setup" class="app">
+  <div class="card setupbox">
+    <h1>Littles Log</h1><p style="color:var(--muted)">Set up your little one's log.</p>
+    <div class="field"><label>Baby's name</label><input id="babyName" placeholder="e.g. Mia"></div>
+    <div class="field"><label>Date of birth</label><input id="dob" type="date"></div>
+    <div class="field"><label>Gender</label><select id="gender"><option value="">Prefer not to say</option><option>Girl</option><option>Boy</option></select></div>
+    <div class="field"><label>Place of birth</label><input id="place" placeholder="e.g. Guimarães"></div>
+    <button onclick="saveBaby()">Start Littles Log</button>
+  </div>
+</div>
+
+<div id="main" class="app" style="display:none">
+<header><div><h1>Littles Log</h1><div class="date" id="today"></div></div><button class="iconbtn" onclick="openSetup()">⚙︎</button></header>
+<div class="card"><div class="status">
+<div class="stat"><b id="sleepTotal">0m</b><span>sleep today</span></div>
+<div class="stat"><b id="feedTotal">0m</b><span>feeding today</span></div>
+<div class="stat"><b id="diaperTotal">0</b><span>diapers today</span></div>
+</div></div>
+
+<div class="card">
+<div class="section-title"><h2>Quick log</h2><span id="activeText"></span></div>
+<div class="actions">
+<button id="sleepBtn" class="action" onclick="toggleSleep()">🌙 <span id="sleepLabel">Start Sleep</span><small id="sleepSub">tap when she falls asleep</small></button>
+<button id="feedBtn" class="action" onclick="toggleFeed()">🍼 <span id="feedLabel">Start Feed</span><small id="feedSub">tap when feeding starts</small></button>
+<button class="action" onclick="openDiaper()">🧷 Change Diaper<small>wet, dirty or both</small></button>
+</div></div>
+
+<div class="card"><div class="section-title"><h2>Today</h2><span id="babyTitle"></span></div><div id="timeline"></div></div>
+</div>
+
+<div id="diaperModal" class="modal" onclick="if(event.target===this)closeDiaper()">
+<div class="sheet"><h2>Change diaper</h2><div class="field"><label>Type</label><select id="diaperType"><option>Wet</option><option>Dirty</option><option>Both</option></select></div><button onclick="addDiaper()">Save diaper</button></div></div>
+
+<script>
+const KEY="littlesLog_v1";
+let data=JSON.parse(localStorage.getItem(KEY)||"null");
+let timer=null;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function fmt(t){return new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+function mins(ms){let m=Math.round(ms/60000);return m<60?m+"m":Math.floor(m/60)+"h "+(m%60)+"m"}
+function dayEvents(){return data.events.filter(e=>new Date(e.start).toISOString().slice(0,10)===todayKey()).sort((a,b)=>new Date(a.start)-new Date(b.start))}
+function saveBaby(){data={baby:{name:document.getElementById("babyName").value||"Baby",dob:document.getElementById("dob").value,gender:document.getElementById("gender").value,place:document.getElementById("place").value},events:[]};save();showMain()}
+function openSetup(){document.getElementById("setup").style.display="block";document.getElementById("main").style.display="none";document.getElementById("babyName").value=data.baby.name;document.getElementById("dob").value=data.baby.dob||"";document.getElementById("gender").value=data.baby.gender||"";document.getElementById("place").value=data.baby.place||""}
+function showMain(){document.getElementById("setup").style.display="none";document.getElementById("main").style.display="block";render()}
+function active(type){return data.events.find(e=>e.type===type&&!e.end)}
+function toggleSleep(){let a=active("sleep");if(a){a.end=new Date().toISOString()}else{data.events.push({type:"sleep",start:new Date().toISOString()})}save()}
+function toggleFeed(){let a=active("feed");if(a){a.end=new Date().toISOString()}else{data.events.push({type:"feed",start:new Date().toISOString()})}save()}
+function openDiaper(){document.getElementById("diaperModal").style.display="flex"}
+function closeDiaper(){document.getElementById("diaperModal").style.display="none"}
+function addDiaper(){data.events.push({type:"diaper",start:new Date().toISOString(),kind:document.getElementById("diaperType").value});closeDiaper();save()}
+function render(){
+document.getElementById("today").textContent=new Date().toLocaleDateString([], {weekday:"long",day:"numeric",month:"long"});
+document.getElementById("babyTitle").textContent=data.baby.name;
+let ev=dayEvents(), sleep=0,feed=0,diapers=0;
+ev.forEach(e=>{let end=e.end?new Date(e.end):new Date();if(e.type==="sleep")sleep+=end-new Date(e.start);if(e.type==="feed")feed+=end-new Date(e.start);if(e.type==="diaper")diapers++});
+document.getElementById("sleepTotal").textContent=mins(sleep);document.getElementById("feedTotal").textContent=mins(feed);document.getElementById("diaperTotal").textContent=diapers;
+let s=active("sleep"),f=active("feed");document.getElementById("sleepLabel").textContent=s?"Wake Up":"Start Sleep";document.getElementById("sleepSub").textContent=s?"sleeping now":"tap when she falls asleep";document.getElementById("sleepBtn").classList.toggle("active",!!s);
+document.getElementById("feedLabel").textContent=f?"End Feed":"Start Feed";document.getElementById("feedSub").textContent=f?"feeding now":"tap when feeding starts";document.getElementById("feedBtn").classList.toggle("active",!!f);
+document.getElementById("activeText").textContent=s?"Sleeping now":f?"Feeding now":"";
+document.getElementById("timeline").innerHTML=ev.length?ev.slice().reverse().map(e=>{
+let icon=e.type==="sleep"?"🌙":e.type==="feed"?"🍼":"🧷", name=e.type==="sleep"?(e.end?"Sleep":"Sleeping") : e.type==="feed"?(e.end?"Feed":"Feeding"):"Diaper";
+let detail=e.type==="diaper"?e.kind:(fmt(e.start)+" → "+(e.end?fmt(e.end):"now")+" · "+mins((e.end?new Date(e.end):new Date())-new Date(e.start)));
+return `<div class="event"><div class="emoji">${icon}</div><div class="eventmain"><strong>${name}</strong><div>${detail}</div></div></div>`}).join(""):"<div class='empty'>Nothing logged yet. Your baby's day will appear here.</div>";
+clearTimeout(timer);if(s||f)timer=setTimeout(render,30000)
+}
+if(!data) document.getElementById("setup").style.display="block"; else showMain();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
